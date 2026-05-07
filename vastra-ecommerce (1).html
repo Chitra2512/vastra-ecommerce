@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>VASTRA - Fashion Store</title>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:#faf8f5;color:#1a1a1a;min-height:100vh}
+:root{--cream:#faf8f5;--dark:#1a1a1a;--accent:#c8956c;--light:#f0ece5;--border:#e0d8cf;--green:#1a9e5c;--gpay:#4285f4}
+.nav{background:#1a1a1a;color:#fff;padding:12px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.nav-brand{font-size:20px;letter-spacing:4px;font-weight:300;color:#e8d5c0;cursor:pointer}
+.nav-links{display:flex;gap:16px;align-items:center}
+.nav-btn{background:none;border:none;color:#ccc;cursor:pointer;font-size:11px;letter-spacing:2px;text-transform:uppercase;transition:color 0.2s;padding:4px 0}
+.nav-btn:hover,.nav-btn.active{color:#e8d5c0}
+.cart-btn{background:#c8956c!important;color:#fff!important;padding:7px 14px!important;border-radius:2px!important}
+.cart-count{background:#fff;color:#c8956c;border-radius:50%;width:16px;height:16px;font-size:9px;display:inline-flex;align-items:center;justify-content:center;margin-left:4px;font-weight:700}
+.login-page{min-height:calc(100vh - 48px);display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a1a 0%,#2d2520 100%)}
+.login-box{background:#fff;border-radius:4px;padding:40px;width:100%;max-width:380px;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+.login-logo{text-align:center;font-size:24px;letter-spacing:6px;font-weight:200;color:#c8956c;margin-bottom:6px}
+.login-sub{text-align:center;font-size:11px;letter-spacing:2px;color:#aaa;margin-bottom:28px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px}
+.form-input{width:100%;border:1px solid var(--border);padding:10px 14px;font-size:14px;border-radius:2px;outline:none;transition:border 0.2s;font-family:Georgia,serif}
+.form-input:focus{border-color:#c8956c}
+.login-submit{width:100%;background:#1a1a1a;color:#fff;border:none;padding:13px;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:2px;margin-top:8px;transition:background 0.2s}
+.login-submit:hover{background:#c8956c}
+.login-hint{text-align:center;font-size:11px;color:#aaa;margin-top:16px;line-height:1.6}
+.login-hint span{color:#c8956c;cursor:pointer}
+.role-tabs{display:flex;gap:0;margin-bottom:20px;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.role-tab{flex:1;padding:8px;font-size:11px;letter-spacing:2px;text-transform:uppercase;background:none;border:none;cursor:pointer;color:#888;transition:all 0.2s}
+.role-tab.active{background:#1a1a1a;color:#fff}
+.hero{background:linear-gradient(135deg,#1a1a1a 50%,#2d2520 100%);color:#fff;padding:60px 24px;display:flex;align-items:center;gap:32px}
+.hero-text h1{font-size:44px;font-weight:200;letter-spacing:5px;line-height:1.1;color:#e8d5c0}
+.hero-text p{margin-top:12px;color:#aaa;font-size:13px;letter-spacing:1px;max-width:300px}
+.shop-btn{margin-top:24px;background:#c8956c;border:none;color:#fff;padding:12px 32px;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.hero-imgs{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 220px}
+.hero-img{background:#3d3028;border-radius:2px;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:32px}
+.section{padding:36px 24px}
+.section-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#888;margin-bottom:6px}
+.section-heading{font-size:24px;font-weight:300;letter-spacing:2px;margin-bottom:24px}
+.filters{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap}
+.filter-btn{background:none;border:1px solid var(--border);padding:7px 16px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s;color:#555}
+.filter-btn.active,.filter-btn:hover{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+.product-card{background:#fff;border:1px solid var(--border);border-radius:2px;overflow:hidden;cursor:pointer;transition:transform 0.2s,box-shadow 0.2s}
+.product-card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1)}
+.product-img{aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;font-size:44px;background:#f5f0eb;position:relative}
+.badge{position:absolute;top:8px;left:8px;background:#c8956c;color:#fff;font-size:8px;letter-spacing:2px;padding:3px 8px;border-radius:2px}
+.product-info{padding:12px}
+.product-name{font-size:13px;letter-spacing:1px;font-weight:500;margin-bottom:3px}
+.product-sub{font-size:10px;color:#888;letter-spacing:1px;margin-bottom:8px}
+.product-price{font-size:14px;font-weight:600}
+.product-old{text-decoration:line-through;color:#aaa;font-size:11px;margin-left:5px;font-weight:400}
+.add-btn{width:100%;background:#1a1a1a;color:#fff;border:none;padding:9px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;margin-top:8px}
+.add-btn:hover{background:#c8956c}
+.cart-panel{position:fixed;right:0;top:0;height:100%;width:320px;background:#fff;box-shadow:-4px 0 24px rgba(0,0,0,0.15);z-index:200;display:flex;flex-direction:column;transform:translateX(100%);transition:transform 0.3s}
+.cart-panel.open{transform:translateX(0)}
+.panel-header{padding:18px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.panel-header h3{font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.close-btn{background:none;border:none;font-size:18px;cursor:pointer;color:#888}
+.cart-items{flex:1;overflow-y:auto;padding:14px 20px}
+.cart-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.ci-img{width:50px;height:64px;background:#f5f0eb;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.ci-name{font-size:12px;font-weight:500;margin-bottom:3px}
+.ci-price{font-size:12px;color:#c8956c;font-weight:600}
+.qty-ctrl{display:flex;align-items:center;gap:6px;margin-top:5px}
+.qty-btn{background:none;border:1px solid var(--border);width:22px;height:22px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.qty-n{font-size:12px;min-width:18px;text-align:center}
+.rm-btn{background:none;border:none;color:#aaa;cursor:pointer;font-size:16px;margin-left:auto}
+.cart-footer{padding:18px 20px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:14px}
+.checkout-btn{width:100%;background:#1a1a1a;color:#fff;border:none;padding:13px;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer}
+.checkout-btn:hover{background:#c8956c}
+.empty-cart{text-align:center;padding:40px 0;color:#aaa;font-size:13px}
+.payment-page{padding:32px 24px;max-width:640px;margin:0 auto}
+.payment-page h2{font-size:22px;font-weight:300;letter-spacing:3px;margin-bottom:24px}
+.order-summary{background:#fff;border:1px solid var(--border);border-radius:2px;padding:20px;margin-bottom:24px}
+.order-summary h3{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;color:#888}
+.order-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f0ece5;font-size:13px}
+.order-row:last-child{border:none;font-weight:600;font-size:15px;margin-top:4px}
+.order-emoji{font-size:20px;margin-right:8px}
+.address-box{background:#fff;border:1px solid var(--border);border-radius:2px;padding:20px;margin-bottom:24px}
+.address-box h3{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;color:#888}
+.addr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.addr-grid .full{grid-column:1/-1}
+.payment-methods{background:#fff;border:1px solid var(--border);border-radius:2px;padding:20px;margin-bottom:24px}
+.payment-methods h3{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;color:#888}
+.pay-option{border:2px solid var(--border);border-radius:4px;padding:16px;cursor:pointer;margin-bottom:12px;transition:all 0.2s;display:flex;align-items:center;gap:14px}
+.pay-option.selected{border-color:#c8956c;background:#fdf8f4}
+.pay-option:hover{border-color:#c8956c}
+.pay-icon{width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.pay-gpay{background:#4285f4}
+.pay-cod{background:#1a9e5c}
+.pay-label{font-size:14px;font-weight:500;letter-spacing:1px}
+.pay-desc{font-size:11px;color:#888;margin-top:2px;letter-spacing:1px}
+.pay-radio{margin-left:auto;width:18px;height:18px;accent-color:#c8956c}
+.gpay-details{background:#f0f6ff;border:1px solid #cde;border-radius:4px;padding:16px;margin-top:8px}
+.gpay-upi{font-size:13px;color:#4285f4;font-weight:500;letter-spacing:1px;margin-bottom:8px}
+.upi-input{width:100%;border:1px solid #cde;padding:9px 12px;border-radius:2px;font-size:13px;outline:none}
+.upi-input:focus{border-color:#4285f4}
+.gpay-qr{background:#fff;border:1px solid #cde;border-radius:4px;padding:16px;text-align:center;margin-top:12px}
+.qr-box{width:100px;height:100px;margin:0 auto 8px;display:grid;grid-template-columns:repeat(8,1fr);gap:1px}
+.qr-cell{border-radius:1px}
+.qr-text{font-size:11px;color:#888;letter-spacing:1px}
+.place-order-btn{width:100%;background:#1a1a1a;color:#fff;border:none;padding:16px;font-size:12px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background 0.2s}
+.place-order-btn:hover{background:#c8956c}
+.success-page{text-align:center;padding:60px 24px}
+.success-icon{font-size:64px;margin-bottom:20px}
+.success-page h2{font-size:28px;font-weight:300;letter-spacing:3px;color:#1a9e5c;margin-bottom:12px}
+.success-page p{color:#888;font-size:14px;letter-spacing:1px;margin-bottom:6px}
+.order-id{background:#f0ece5;border-radius:2px;padding:8px 20px;display:inline-block;margin:16px 0;font-size:13px;letter-spacing:2px;font-weight:600}
+.back-shop{background:#1a1a1a;color:#fff;border:none;padding:12px 28px;font-size:11px;letter-spacing:3px;text-transform:uppercase;cursor:pointer;margin-top:20px}
+.admin-page{display:flex;min-height:calc(100vh - 48px)}
+.admin-sidebar{width:200px;background:#1a1a1a;color:#fff;padding:20px 0;flex-shrink:0}
+.admin-logo{padding:0 20px 20px;font-size:13px;letter-spacing:3px;color:#c8956c;border-bottom:1px solid #333}
+.admin-menu{margin-top:16px}
+.admin-menu-item{padding:11px 20px;cursor:pointer;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#aaa;transition:all 0.2s;display:flex;align-items:center;gap:10px}
+.admin-menu-item:hover,.admin-menu-item.active{background:#2d2520;color:#e8d5c0;border-left:2px solid #c8956c}
+.admin-content{flex:1;padding:24px;overflow-y:auto}
+.admin-content h2{font-size:20px;font-weight:300;letter-spacing:2px;margin-bottom:20px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:4px;padding:18px}
+.stat-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px}
+.stat-val{font-size:24px;font-weight:600;color:#1a1a1a}
+.stat-sub{font-size:10px;color:#1a9e5c;margin-top:4px;letter-spacing:1px}
+.admin-table-wrap{background:#fff;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.admin-table-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.admin-table-head h3{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#888}
+.admin-table{width:100%;border-collapse:collapse;font-size:12px}
+.admin-table th{text-align:left;padding:10px 18px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#888;background:#faf8f5;border-bottom:1px solid var(--border)}
+.admin-table td{padding:10px 18px;border-bottom:1px solid #f0ece5;color:#1a1a1a}
+.admin-table tr:last-child td{border:none}
+.status-pill{padding:3px 10px;border-radius:20px;font-size:9px;letter-spacing:1px;font-weight:600;text-transform:uppercase}
+.s-delivered{background:#d4f4e4;color:#1a9e5c}
+.s-pending{background:#fde8d0;color:#c8956c}
+.s-processing{background:#dce8ff;color:#4285f4}
+.s-cancelled{background:#fde;color:#c0392b}
+.products-admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.pa-card{background:#fff;border:1px solid var(--border);border-radius:2px;overflow:hidden}
+.pa-img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:36px;background:#f5f0eb}
+.pa-info{padding:10px}
+.pa-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.pa-price{font-size:12px;color:#c8956c;font-weight:600;margin-bottom:6px}
+.pa-actions{display:flex;gap:6px}
+.pa-btn{flex:1;padding:5px;font-size:10px;letter-spacing:1px;border:1px solid var(--border);background:none;cursor:pointer;border-radius:2px;transition:all 0.2s}
+.pa-btn.edit:hover{background:#4285f4;color:#fff;border-color:#4285f4}
+.pa-btn.del:hover{background:#c0392b;color:#fff;border-color:#c0392b}
+.chart-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chart-bar-label{font-size:11px;color:#888;width:60px;text-align:right;flex-shrink:0}
+.chart-bar-track{flex:1;background:#f0ece5;border-radius:2px;height:20px;overflow:hidden}
+.chart-bar-fill{height:100%;border-radius:2px;display:flex;align-items:center;justify-content:end;padding-right:8px;font-size:10px;color:#fff;font-weight:600}
+.chart-section{background:#fff;border:1px solid var(--border);border-radius:4px;padding:20px;margin-bottom:20px}
+.chart-section h3{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:16px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:150}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;padding:10px 24px;border-radius:2px;font-size:11px;letter-spacing:2px;z-index:400;animation:fadeup 0.3s ease}
+@keyframes fadeup{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const {useState}=React;
+
+const PRODUCTS=[
+  {id:1,name:"Silk Kurta",sub:"Women's Traditional",price:1299,old:1899,emoji:"👘",cat:"women",badge:"SALE"},
+  {id:2,name:"Linen Blazer",sub:"Men's Formal",price:2499,old:null,emoji:"🧥",cat:"men",badge:"NEW"},
+  {id:3,name:"Floral Saree",sub:"Women's Festive",price:3499,old:4999,emoji:"🌸",cat:"women",badge:"SALE"},
+  {id:4,name:"Casual Tee",sub:"Men's Everyday",price:599,old:null,emoji:"👕",cat:"men",badge:null},
+  {id:5,name:"Palazzo Set",sub:"Women's Comfort",price:1599,old:null,emoji:"👗",cat:"women",badge:"NEW"},
+  {id:6,name:"Denim Jacket",sub:"Unisex Street",price:1999,old:2799,emoji:"🧤",cat:"unisex",badge:"SALE"},
+  {id:7,name:"Ethnic Sherwani",sub:"Men's Wedding",price:5999,old:null,emoji:"🎩",cat:"men",badge:"PREMIUM"},
+  {id:8,name:"Crop Blouse",sub:"Women's Modern",price:899,old:null,emoji:"👚",cat:"women",badge:null},
+];
+
+const ORDERS=[
+  {id:"#ORD-1042",customer:"Priya S.",items:"Silk Kurta x2",amount:2598,status:"delivered",date:"02 May"},
+  {id:"#ORD-1041",customer:"Rajan M.",items:"Linen Blazer x1",amount:2499,status:"processing",date:"03 May"},
+  {id:"#ORD-1040",customer:"Anita K.",items:"Floral Saree x1",amount:3499,status:"pending",date:"04 May"},
+  {id:"#ORD-1039",customer:"Vikram R.",items:"Sherwani x1",amount:5999,status:"delivered",date:"01 May"},
+  {id:"#ORD-1038",customer:"Meena D.",items:"Palazzo Set x2",amount:3198,status:"cancelled",date:"30 Apr"},
+  {id:"#ORD-1037",customer:"Suresh P.",items:"Casual Tee x3",amount:1797,status:"delivered",date:"30 Apr"},
+];
+
+function QRCode(){
+  const cells=Array.from({length:64},(_,i)=>{
+    const row=Math.floor(i/8),col=i%8;
+    const corner=(row<2&&col<2)||(row<2&&col>5)||(row>5&&col<2);
+    const rand=Math.sin(i*7.3)*0.5+0.5>0.5;
+    return corner||rand;
+  });
+  return(
+    <div className="qr-box">
+      {cells.map((filled,i)=>(
+        <div key={i} className="qr-cell" style={{background:filled?'#1a1a1a':'#fff'}}/>
+      ))}
+    </div>
+  );
+}
+
+function LoginPage({onLogin}){
+  const [role,setRole]=useState("customer");
+  const [email,setEmail]=useState("");
+  const [pass,setPass]=useState("");
+  const [err,setErr]=useState("");
+  const handleLogin=()=>{
+    if(!email||!pass){setErr("Please fill all fields");return;}
+    if(role==="admin"&&(email!=="admin@vastra.com"||pass!=="admin123")){setErr("Invalid admin credentials");return;}
+    onLogin(role,email);
+  };
+  return(
+    <div className="login-page">
+      <div className="login-box">
+        <div className="login-logo">VASTRA</div>
+        <div className="login-sub">FASHION STORE</div>
+        <div className="role-tabs">
+          <button className={"role-tab"+(role==="customer"?" active":"")} onClick={()=>{setRole("customer");setErr("")}}>Customer</button>
+          <button className={"role-tab"+(role==="admin"?" active":"")} onClick={()=>{setRole("admin");setErr("")}}>Admin</button>
+        </div>
+        <div className="form-group">
+          <label className="form-label">Email</label>
+          <input className="form-input" type="email" placeholder={role==="admin"?"admin@vastra.com":"your@email.com"} value={email} onChange={e=>setEmail(e.target.value)}/>
+        </div>
+        <div className="form-group">
+          <label className="form-label">Password</label>
+          <input className="form-input" type="password" placeholder={role==="admin"?"admin123":"••••••••"} value={pass} onChange={e=>setPass(e.target.value)}/>
+        </div>
+        {err&&<div style={{color:"#c0392b",fontSize:"11px",marginBottom:"8px"}}>{err}</div>}
+        <button className="login-submit" onClick={handleLogin}>Sign In</button>
+        <div className="login-hint">
+          {role==="customer"?"Don't have an account? Register here":"Admin: admin@vastra.com / admin123"}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ShopPage({cart,setCart,onCheckout}){
+  const [filter,setFilter]=useState("all");
+  const [cartOpen,setCartOpen]=useState(false);
+  const [toast,setToast]=useState(null);
+  const filtered=filter==="all"?PRODUCTS:PRODUCTS.filter(p=>p.cat===filter);
+  const totalItems=cart.reduce((s,i)=>s+i.qty,0);
+  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const addToCart=(p)=>{
+    setCart(prev=>{
+      const ex=prev.find(i=>i.id===p.id);
+      if(ex) return prev.map(i=>i.id===p.id?{...i,qty:i.qty+1}:i);
+      return [...prev,{...p,qty:1}];
+    });
+    setToast(p.name+" added!");
+    setTimeout(()=>setToast(null),2000);
+  };
+  const changeQty=(id,delta)=>{
+    setCart(prev=>prev.map(i=>i.id===id?{...i,qty:Math.max(0,i.qty+delta)}:i).filter(i=>i.qty>0));
+  };
+  return(
+    <div>
+      <div className="hero">
+        <div className="hero-text">
+          <h1>NEW<br/>ARRIVALS<br/>2026</h1>
+          <p>Curated Indian fashion for the modern soul.</p>
+          <button className="shop-btn" onClick={()=>document.getElementById('shop').scrollIntoView({behavior:'smooth'})}>SHOP NOW</button>
+        </div>
+        <div className="hero-imgs">
+          <div className="hero-img">👘</div>
+          <div className="hero-img" style={{marginTop:'20px'}}>🧥</div>
+          <div className="hero-img">👗</div>
+          <div className="hero-img" style={{marginTop:'-20px'}}>🎩</div>
+        </div>
+      </div>
+      <div className="section" id="shop">
+        <p className="section-title">Our Collection</p>
+        <h2 className="section-heading">Shop by Category</h2>
+        <div className="filters">
+          {["all","women","men","unisex"].map(f=>(
+            <button key={f} className={"filter-btn"+(filter===f?" active":"")} onClick={()=>setFilter(f)}>
+              {f==="all"?"All":f.charAt(0).toUpperCase()+f.slice(1)}
+            </button>
+          ))}
+        </div>
+        <div className="products-grid">
+          {filtered.map(p=>(
+            <div key={p.id} className="product-card">
+              <div className="product-img">
+                {p.badge&&<span className="badge">{p.badge}</span>}
+                {p.emoji}
+              </div>
+              <div className="product-info">
+                <div className="product-name">{p.name}</div>
+                <div className="product-sub">{p.sub}</div>
+                <div><span className="product-price">₹{p.price.toLocaleString('en-IN')}</span>{p.old&&<span className="product-old">₹{p.old.toLocaleString('en-IN')}</span>}</div>
+                <button className="add-btn" onClick={()=>addToCart(p)}>Add to Bag</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      {cartOpen&&<div className="overlay" onClick={()=>setCartOpen(false)}/>}
+      <div className={"cart-panel"+(cartOpen?" open":"")}>
+        <div className="panel-header">
+          <h3>Your Bag ({totalItems})</h3>
+          <button className="close-btn" onClick={()=>setCartOpen(false)}>✕</button>
+        </div>
+        <div className="cart-items">
+          {cart.length===0?<div className="empty-cart">Bag empty! 🛍️</div>:cart.map(item=>(
+            <div key={item.id} className="cart-item">
+              <div className="ci-img">{item.emoji}</div>
+              <div style={{flex:1}}>
+                <div className="ci-name">{item.name}</div>
+                <div className="ci-price">₹{item.price.toLocaleString('en-IN')}</div>
+                <div className="qty-ctrl">
+                  <button className="qty-btn" onClick={()=>changeQty(item.id,-1)}>−</button>
+                  <span className="qty-n">{item.qty}</span>
+                  <button className="qty-btn" onClick={()=>changeQty(item.id,1)}>+</button>
+                  <button className="rm-btn" onClick={()=>changeQty(item.id,-item.qty)}>🗑</button>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        {cart.length>0&&(
+          <div className="cart-footer">
+            <div className="cart-total"><span>Total</span><span>₹{total.toLocaleString('en-IN')}</span></div>
+            <button className="checkout-btn" onClick={()=>{setCartOpen(false);onCheckout();}}>Checkout →</button>
+          </div>
+        )}
+      </div>
+      <div style={{position:'fixed',bottom:20,right:20,zIndex:90}}>
+        <button style={{background:'#1a1a1a',color:'#fff',border:'none',borderRadius:'50px',padding:'12px 20px',cursor:'pointer',fontSize:'13px',boxShadow:'0 4px 16px rgba(0,0,0,0.2)'}} onClick={()=>setCartOpen(true)}>
+          🛍️ Bag {totalItems>0&&<span className="cart-count">{totalItems}</span>}
+        </button>
+      </div>
+      {toast&&<div className="toast">{toast}</div>}
+    </div>
+  );
+}
+
+function PaymentPage({cart,onSuccess}){
+  const [payMethod,setPayMethod]=useState("gpay");
+  const [upi,setUpi]=useState("");
+  const [addr,setAddr]=useState({name:"",phone:"",address:"",city:"Chennai",pincode:""});
+  const [loading,setLoading]=useState(false);
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const gst=Math.round(subtotal*0.18);
+  const delivery=subtotal>2000?0:99;
+  const grand=subtotal+gst+delivery;
+  const handleOrder=()=>{
+    if(!addr.name||!addr.phone||!addr.address||!addr.pincode){alert("Address fill பண்ணுங்க!");return;}
+    if(payMethod==="gpay"&&!upi){alert("UPI ID enter பண்ணுங்க!");return;}
+    setLoading(true);
+    setTimeout(()=>{setLoading(false);onSuccess();},2000);
+  };
+  return(
+    <div className="payment-page">
+      <h2>Checkout</h2>
+      <div className="order-summary">
+        <h3>Order Summary</h3>
+        {cart.map(i=>(
+          <div key={i.id} className="order-row">
+            <span><span className="order-emoji">{i.emoji}</span>{i.name} × {i.qty}</span>
+            <span>₹{(i.price*i.qty).toLocaleString('en-IN')}</span>
+          </div>
+        ))}
+        <div className="order-row"><span>Subtotal</span><span>₹{subtotal.toLocaleString('en-IN')}</span></div>
+        <div className="order-row"><span>GST (18%)</span><span style={{color:"#888"}}>₹{gst.toLocaleString('en-IN')}</span></div>
+        <div className="order-row"><span>Delivery Charge</span><span style={{color:delivery===0?"#1a9e5c":"#1a1a1a"}}>{delivery===0?"FREE ✓":"₹"+delivery}</span></div>
+        {delivery===0&&<div style={{fontSize:'10px',color:'#1a9e5c',textAlign:'right',marginTop:'-6px',marginBottom:'4px',letterSpacing:'1px'}}>₹2000+ order - Free delivery!</div>}
+        <div className="order-row"><span>Grand Total</span><span style={{color:"#c8956c",fontSize:'16px'}}>₹{grand.toLocaleString('en-IN')}</span></div>
+      </div>
+      <div className="address-box">
+        <h3>Delivery Address</h3>
+        <div className="addr-grid">
+          <div><label className="form-label">Full Name</label><input className="form-input" placeholder="பெயர்" value={addr.name} onChange={e=>setAddr({...addr,name:e.target.value})}/></div>
+          <div><label className="form-label">Phone</label><input className="form-input" placeholder="9XXXXXXXXX" value={addr.phone} onChange={e=>setAddr({...addr,phone:e.target.value})}/></div>
+          <div className="full"><label className="form-label">Address</label><input className="form-input" placeholder="வீட்டு முகவரி" value={addr.address} onChange={e=>setAddr({...addr,address:e.target.value})}/></div>
+          <div><label className="form-label">City</label><input className="form-input" value={addr.city} onChange={e=>setAddr({...addr,city:e.target.value})}/></div>
+          <div><label className="form-label">Pincode</label><input className="form-input" placeholder="6XXXXX" value={addr.pincode} onChange={e=>setAddr({...addr,pincode:e.target.value})}/></div>
+        </div>
+      </div>
+      <div className="payment-methods">
+        <h3>Payment Method</h3>
+        <div className={"pay-option"+(payMethod==="gpay"?" selected":"")} onClick={()=>setPayMethod("gpay")}>
+          <div className="pay-icon pay-gpay" style={{color:'#fff',fontWeight:'700',fontFamily:'sans-serif',fontSize:'20px'}}>G</div>
+          <div><div className="pay-label">Google Pay (GPay)</div><div className="pay-desc">UPI வழியாக உடனே pay பண்ணுங்க</div></div>
+          <input type="radio" className="pay-radio" checked={payMethod==="gpay"} readOnly/>
+        </div>
+        {payMethod==="gpay"&&(
+          <div className="gpay-details">
+            <div className="gpay-upi">UPI ID Enter பண்ணுங்க:</div>
+            <input className="upi-input" placeholder="example@gpay or 9XXXXXXXXX@upi" value={upi} onChange={e=>setUpi(e.target.value)}/>
+            <div className="gpay-qr">
+              <QRCode/>
+              <div className="qr-text">QR Scan பண்ணியும் pay பண்ணலாம்</div>
+              <div style={{fontSize:'11px',color:'#4285f4',marginTop:'4px'}}>vastra@gpay • ₹{grand.toLocaleString('en-IN')}</div>
+            </div>
+          </div>
+        )}
+        <div className={"pay-option"+(payMethod==="cod"?" selected":"")} onClick={()=>setPayMethod("cod")} style={{marginTop:0}}>
+          <div className="pay-icon pay-cod" style={{color:'#fff',fontSize:'20px'}}>💵</div>
+          <div><div className="pay-label">Cash on Delivery (COD)</div><div className="pay-desc">பொருள் வரும்போது கையில் கொடுங்க</div></div>
+          <input type="radio" className="pay-radio" checked={payMethod==="cod"} readOnly/>
+        </div>
+        {payMethod==="cod"&&(
+          <div style={{background:'#f0faf4',border:'1px solid #b2e0c5',borderRadius:'4px',padding:'12px 16px',marginTop:'-2px'}}>
+            <div style={{fontSize:'12px',color:'#1a9e5c'}}>✓ COD available for orders under ₹5,000</div>
+            <div style={{fontSize:'11px',color:'#888',marginTop:'4px'}}>Delivery time: 3-5 working days</div>
+          </div>
+        )}
+      </div>
+      <button className="place-order-btn" onClick={handleOrder} disabled={loading}>
+        {loading?"Processing...":"Place Order →"}
+      </button>
+    </div>
+  );
+}
+
+function SuccessPage({onContinue}){
+  const orderId="#ORD-"+(1000+Math.floor(Math.random()*999));
+  return(
+    <div className="success-page">
+      <div className="success-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>உங்கள் order வெற்றிகரமாக place ஆகியது!</p>
+      <p>3-5 working days-ல delivery ஆகும்.</p>
+      <div className="order-id">{orderId}</div>
+      <br/>
+      <p style={{fontSize:'12px',color:'#aaa'}}>SMS & Email confirmation அனுப்பப்படும்.</p>
+      <br/>
+      <button className="back-shop" onClick={onContinue}>Continue Shopping</button>
+    </div>
+  );
+}
+
+function AdminPage(){
+  const [tab,setTab]=useState("dashboard");
+  const salesData=[
+    {month:"Jan",val:62000},{month:"Feb",val:78000},{month:"Mar",val:91000},
+    {month:"Apr",val:85000},{month:"May",val:104000},
+  ];
+  const maxSale=Math.max(...salesData.map(d=>d.val));
+  return(
+    <div className="admin-page">
+      <div className="admin-sidebar">
+        <div className="admin-logo">VASTRA ADMIN</div>
+        <div className="admin-menu">
+          {[["dashboard","📊","Dashboard"],["orders","📦","Orders"],["products","👗","Products"],["analytics","📈","Analytics"]].map(([key,icon,label])=>(
+            <div key={key} className={"admin-menu-item"+(tab===key?" active":"")} onClick={()=>setTab(key)}>
+              <span style={{fontSize:'14px'}}>{icon}</span>{label}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="admin-content">
+        {tab==="dashboard"&&(
+          <>
+            <h2>Dashboard</h2>
+            <div className="stats-row">
+              <div className="stat-card"><div className="stat-label">Total Revenue</div><div className="stat-val">₹4.2L</div><div className="stat-sub">↑ 12% this month</div></div>
+              <div className="stat-card"><div className="stat-label">Total Orders</div><div className="stat-val">1,042</div><div className="stat-sub">↑ 8% this week</div></div>
+              <div className="stat-card"><div className="stat-label">Products</div><div className="stat-val">48</div><div className="stat-sub">4 low stock</div></div>
+              <div className="stat-card"><div className="stat-label">Customers</div><div className="stat-val">863</div><div className="stat-sub">↑ 23 new today</div></div>
+            </div>
+            <div className="chart-section">
+              <h3>Monthly Sales (₹)</h3>
+              {salesData.map(d=>(
+                <div key={d.month} className="chart-bar-row">
+                  <div className="chart-bar-label">{d.month}</div>
+                  <div className="chart-bar-track">
+                    <div className="chart-bar-fill" style={{width:`${(d.val/maxSale)*100}%`,background:'#c8956c'}}>₹{(d.val/1000).toFixed(0)}K</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="admin-table-wrap">
+              <div className="admin-table-head"><h3>Recent Orders</h3></div>
+              <table className="admin-table">
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>
+                  {ORDERS.slice(0,4).map(o=>(
+                    <tr key={o.id}>
+                      <td style={{color:'#4285f4',fontWeight:500}}>{o.id}</td>
+                      <td>{o.customer}</td>
+                      <td style={{color:'#888'}}>{o.items}</td>
+                      <td style={{fontWeight:600}}>₹{o.amount.toLocaleString('en-IN')}</td>
+                      <td><span className={"status-pill s-"+o.status}>{o.status}</span></td>
+                      <td style={{color:'#888'}}>{o.date}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {tab==="orders"&&(
+          <>
+            <h2>All Orders</h2>
+            <div className="admin-table-wrap">
+              <div className="admin-table-head"><h3>Orders ({ORDERS.length})</h3></div>
+              <table className="admin-table">
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Amount</th><th>Status</th><th>Date</th></tr></thead>
+                <tbody>
+                  {ORDERS.map(o=>(
+                    <tr key={o.id}>
+                      <td style={{color:'#4285f4',fontWeight:500}}>{o.id}</td>
+                      <td>{o.customer}</td>
+                      <td style={{color:'#888'}}>{o.items}</td>
+                      <td style={{fontWeight:600}}>₹{o.amount.toLocaleString('en-IN')}</td>
+                      <td><span className={"status-pill s-"+o.status}>{o.status}</span></td>
+                      <td style={{color:'#888'}}>{o.date}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        {tab==="products"&&(
+          <>
+            <h2>Products</h2>
+            <div className="products-admin-grid">
+              {PRODUCTS.map(p=>(
+                <div key={p.id} className="pa-card">
+                  <div className="pa-img">{p.emoji}</div>
+                  <div className="pa-info">
+                    <div className="pa-name">{p.name}</div>
+                    <div className="pa-price">₹{p.price.toLocaleString('en-IN')}</div>
+                    <div className="pa-actions">
+                      <button className="pa-btn edit">Edit</button>
+                      <button className="pa-btn del">Del</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {tab==="analytics"&&(
+          <>
+            <h2>Analytics</h2>
+            <div className="stats-row">
+              <div className="stat-card"><div className="stat-label">GPay Orders</div><div className="stat-val">68%</div><div className="stat-sub">↑ growing</div></div>
+              <div className="stat-card"><div className="stat-label">COD Orders</div><div className="stat-val">32%</div><div className="stat-sub">stable</div></div>
+              <div className="stat-card"><div className="stat-label">Avg. Order</div><div className="stat-val">₹2,340</div><div className="stat-sub">↑ ₹180 vs last month</div></div>
+              <div className="stat-card"><div className="stat-label">Return Rate</div><div className="stat-val">4.2%</div><div className="stat-sub">↓ improving</div></div>
+            </div>
+            <div className="chart-section">
+              <h3>Category-wise Sales</h3>
+              {[["Women",72000],["Men",48000],["Unisex",22000]].map(([cat,val])=>(
+                <div key={cat} className="chart-bar-row">
+                  <div className="chart-bar-label">{cat}</div>
+                  <div className="chart-bar-track">
+                    <div className="chart-bar-fill" style={{width:`${(val/72000)*100}%`,background:'#1a1a1a'}}>₹{(val/1000).toFixed(0)}K</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="chart-section">
+              <h3>Payment Method Split</h3>
+              {[["GPay/UPI","#4285f4",68],["COD","#1a9e5c",32]].map(([label,color,pct])=>(
+                <div key={label} className="chart-bar-row">
+                  <div className="chart-bar-label">{label}</div>
+                  <div className="chart-bar-track">
+                    <div className="chart-bar-fill" style={{width:`${pct}%`,background:color}}>{pct}%</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function App(){
+  const [page,setPage]=useState("login");
+  const [role,setRole]=useState(null);
+  const [cart,setCart]=useState([]);
+  const handleLogin=(r)=>{
+    setRole(r);
+    setPage(r==="admin"?"admin":"shop");
+  };
+  return(
+    <div>
+      {page!=="login"&&(
+        <nav className="nav">
+          <span className="nav-brand" onClick={()=>role==="admin"?setPage("admin"):setPage("shop")}>VASTRA</span>
+          <div className="nav-links">
+            {role!=="admin"&&<button className={"nav-btn"+(page==="shop"?" active":"")} onClick={()=>setPage("shop")}>Shop</button>}
+            <button className="nav-btn" onClick={()=>{setRole(null);setPage("login");setCart([])}}>Logout</button>
+          </div>
+        </nav>
+      )}
+      {page==="login"&&<LoginPage onLogin={handleLogin}/>}
+      {page==="shop"&&<ShopPage cart={cart} setCart={setCart} onCheckout={()=>setPage("payment")}/>}
+      {page==="payment"&&<PaymentPage cart={cart} onSuccess={()=>setPage("success")}/>}
+      {page==="success"&&<SuccessPage onContinue={()=>{setCart([]);setPage("shop");}}/>}
+      {page==="admin"&&<AdminPage/>}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
